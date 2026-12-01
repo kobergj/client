@@ -29,7 +29,7 @@
         "libgpg-error/1.61#aa75ce267c34ebc279a98621322e4d8c",
         "libgcrypt/1.12.2#e77e52accbb2d32c9ada41a9f2fbb850",
         "libffi/3.4.8#a045c00fb26779635e3bed40e80c5254",
-        "libcrashreporter-qt/cci.20240410#8c7e09c4304ec28bc01702b002879ea2",
+        "libcrashreporter-qt/cci.20240410#9f681e45b70e53475ed0b28ad80e20ac",
         "libcap/2.78#49ad5ecc797164ef0f16a3eeee856401",
         "kdsingleapplication/1.2.0#7e810ce31c10879058dc2181c753ba44",
         "icu/78.2#bb4613fd8b43edbd3b902fac008d3fe0",
