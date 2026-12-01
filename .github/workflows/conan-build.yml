@@ -154,7 +154,9 @@ jobs:
         run: |
           # conanbuild.sh puts the locked cmake on PATH; the compiler is the runner's gcc 13,
           # which conan/profiles/linux-x86_64 names. WITH_AUTO_UPDATER: Craft's Linux job builds
-          # and tests the updater too (enableAutoUpdater).
+          # and tests the updater too (enableAutoUpdater). WITH_CRASHREPORTER in every job: some
+          # releases and brandings ship the crash reporter, and only a build with it compiles
+          # its code (platform.cpp, src/crashreporter).
           source build/conanbuild.sh
           sanitizer_args=()
           if [ -n "$SANITIZERS" ]; then
@@ -163,7 +165,7 @@ jobs:
             sanitizer_args=("-DECM_ENABLE_SANITIZERS=$SANITIZERS"
               "-DCMAKE_C_FLAGS_RELEASE=-O3 -g -DNDEBUG" "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -g -DNDEBUG")
           fi
-          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON \
+          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON -DWITH_CRASHREPORTER=ON \
             "${sanitizer_args[@]}"
           cmake --build --preset conan-release
       - name: Test
@@ -262,7 +264,7 @@ jobs:
           # WITH_AUTO_UPDATER: builds the Sparkle updater (src/gui/updater), so the client is
           # compiled and linked against the Conan Sparkle framework. Craft's macOS job leaves it off.
           source build/conanbuild.sh
-          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON
+          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON -DWITH_CRASHREPORTER=ON
           cmake --build --preset conan-release
       - name: Test
         run: |
@@ -361,7 +363,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           # WITH_AUTO_UPDATER: as on Linux and macOS, so the Windows updater (ocupdater) is
           # built and tested too; Craft's Windows job leaves it off.
-          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON
+          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON -DWITH_CRASHREPORTER=ON
           cmake --build --preset conan-release
       - name: Test
         id: test
@@ -434,7 +436,7 @@ jobs:
           # WITH_AUTO_UPDATER: builds the Sparkle updater (src/gui/updater), so the client is
           # compiled and linked against the Conan Sparkle framework. Craft's macOS job leaves it off.
           source build/conanbuild.sh
-          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON
+          cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON -DWITH_CRASHREPORTER=ON
           cmake --build --preset conan-release
       - name: Test
         run: |

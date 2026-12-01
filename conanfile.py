@@ -76,6 +76,8 @@ class OwncloudClientConan(ConanFile):
     def requirements(self):
         self.requires("extra-cmake-modules/6.8.0")
         self.requires("kdsingleapplication/1.2.0")
+        # The crash reporter (WITH_CRASHREPORTER): every Conan CI job builds with it.
+        self.requires("libcrashreporter-qt/cci.20240410")
         self.requires("libregraphapi/1.0.4")
         self.requires("nlohmann_json/3.11.3")
         # 3.4.8: the 3.4 patch the pinned openssl recipe offers. (The recipes'
