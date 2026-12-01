@@ -54,6 +54,8 @@ class OwncloudClientConan(ConanFile):
         "qt/*:with_libjpeg": "libjpeg",
         "qt/*:with_odbc": False,
         "qt/*:with_pq": False,
+        # The client links the sqlite3 library only; its shell is neither used nor shipped.
+        "sqlite3/*:build_executable": False,
     }
 
     def configure(self):
